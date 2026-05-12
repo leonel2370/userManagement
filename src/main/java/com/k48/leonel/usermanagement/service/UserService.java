@@ -14,7 +14,7 @@ public interface UserService {
 
      List<UserDto> getAllUsers();
 
-     User UpdateUser(User user);
+    UserDto UpdateUser(UserDto userdto);
 
      void deleteUser(Long id);
 

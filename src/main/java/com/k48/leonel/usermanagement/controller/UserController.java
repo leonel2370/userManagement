@@ -41,11 +41,11 @@ public class UserController {
 
     //Build user Update Rest Api
     @PutMapping("{id}")
-    public ResponseEntity<User> Update(@PathVariable("id") Long userid,
-                                       @RequestBody User user){
+    public ResponseEntity<UserDto> Update(@PathVariable("id") Long userid,
+                                          @RequestBody UserDto user){
         user.setId(userid);
-        User Updateuser = userService.UpdateUser(user);
-        return  new ResponseEntity<>(Updateuser ,HttpStatus.OK) ;
+        UserDto Updateduser = userService.UpdateUser(user);
+        return  new ResponseEntity<>(Updateduser ,HttpStatus.OK) ;
     }
 
     //build user delete method RestApi

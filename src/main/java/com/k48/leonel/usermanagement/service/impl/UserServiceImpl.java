@@ -44,14 +44,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User UpdateUser(User user) {
+    public UserDto UpdateUser(UserDto user) {
         User existingUser = userRepository.findById(user.getId()).get();
         existingUser.setEmail(user.getEmail());
         existingUser.setLastname(user.getLastname());
-        existingUser.setLastname(user.getLastname());
+        existingUser.setFirstname(user.getFirstname());
 
         User UpdateUSer = userRepository.save(existingUser);
-        return  userRepository.save(UpdateUSer);
+        return  UserMapper.mapUserToDto(UpdateUSer);
 
     }
 

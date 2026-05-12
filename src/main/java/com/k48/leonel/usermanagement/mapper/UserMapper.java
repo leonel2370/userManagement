@@ -20,10 +20,10 @@ public class UserMapper {
     //convert UserDto into use jpa entity
    public  static User mapToUser(UserDto userDto){
         User user = new User(
-                userDto.id(),
-                userDto.firstname(),
-                userDto.lastname(),
-                userDto.email()
+                userDto.getId(),
+                userDto.getFirstname(),
+                userDto.getLastname(),
+                userDto.getEmail()
         );
         return user;
     }
