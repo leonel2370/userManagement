@@ -6,6 +6,7 @@ import com.k48.leonel.usermanagement.mapper.UserMapper;
 import com.k48.leonel.usermanagement.repository.UserRepository;
 import com.k48.leonel.usermanagement.service.UserService;
 import lombok.AllArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,29 +19,36 @@ public class UserServiceImpl implements UserService {
 
 
     private UserRepository userRepository;
+    private ModelMapper modelMapper;
 
     @Override
     public UserDto createUser(UserDto userDto) {
         //convert User entity to dto
-         User user = UserMapper.mapToUser(userDto);
+        User user = modelMapper.map(userDto,User.class);
+
        User savedUser = userRepository.save(user);
 
        //convert jpa User  entity into dto
-        UserDto saveduserDto = UserMapper.mapUserToDto(savedUser);
-            return saveduserDto;
+//        UserDto saveduserDto = UserMapper.mapUserToDto(savedUser);
+        UserDto saveduserDto =modelMapper.map(savedUser,UserDto.class);
+
+        return saveduserDto;
     }
 
     @Override
     public UserDto getUserById(Long id) {
         Optional<User> optinalUser= userRepository.findById(id);
         User user = optinalUser.get();
-         return UserMapper.mapUserToDto(user);
+//         return UserMapper.mapUserToDto(user);
+        return  modelMapper.map(user,UserDto.class);
+
     }
 
     @Override
     public List<UserDto> getAllUsers() {
         List<User> users= userRepository.findAll();
-        return  users.stream().map(UserMapper::mapUserToDto).collect(Collectors.toList());
+        return  users.stream().map((user -> modelMapper.map(user,UserDto.class))).collect(Collectors.toList());
+//        return  users.stream().map(UserMapper::mapUserToDto).collect(Collectors.toList());
     }
 
     @Override
@@ -51,7 +59,8 @@ public class UserServiceImpl implements UserService {
         existingUser.setFirstname(user.getFirstname());
 
         User UpdateUSer = userRepository.save(existingUser);
-        return  UserMapper.mapUserToDto(UpdateUSer);
+//        return  UserMapper.mapUserToDto(UpdateUSer);
+        return  modelMapper.map(UpdateUSer,UserDto.class);
 
     }
 
