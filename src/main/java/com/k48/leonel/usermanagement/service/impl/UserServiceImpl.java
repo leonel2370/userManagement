@@ -2,6 +2,7 @@ package com.k48.leonel.usermanagement.service.impl;
 
 import com.k48.leonel.usermanagement.dto.UserDto;
 import com.k48.leonel.usermanagement.entity.User;
+import com.k48.leonel.usermanagement.exception.EmailAlreadyExistException;
 import com.k48.leonel.usermanagement.exception.ResourceNotFoundException;
 import com.k48.leonel.usermanagement.mapper.AutoMapperUser;
 import com.k48.leonel.usermanagement.mapper.UserMapper;
@@ -28,17 +29,23 @@ public class UserServiceImpl implements UserService {
         //convert User entity to dto
         //User user = UserMapper.mapToUser(userDto)
 //        User user = modelMapper.map(userDto,User.class);
+
+        Optional<User> optinalUser = userRepository.findByEmail(userDto.getEmail());
+
+        if(optinalUser.isPresent()) {
+            throw new  EmailAlreadyExistException("Email already Exist for User");
+        }
         User user = AutoMapperUser.MAPPER.mapToUser(userDto);
 
-       User savedUser = userRepository.save(user);
+         User savedUser = userRepository.save(user);
 
        //convert jpa User  entity into dto
 //        UserDto saveduserDto = UserMapper.mapUserToDto(savedUser);
 //        UserDto saveduserDto =modelMapper.map(savedUser,UserDto.class);
 
-        UserDto saveduserDto = AutoMapperUser.MAPPER.mapToUserDto(savedUser);
+            UserDto saveduserDto = AutoMapperUser.MAPPER.mapToUserDto(savedUser);
 
-        return saveduserDto;
+            return saveduserDto;
     }
 
     @Override
