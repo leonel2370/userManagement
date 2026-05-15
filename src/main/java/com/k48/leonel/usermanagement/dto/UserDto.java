@@ -1,5 +1,7 @@
 package com.k48.leonel.usermanagement.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,7 +18,11 @@ import java.io.Serializable;
 @Setter
 public class UserDto{
         private Long id;
+        @NotEmpty
         private String firstname;
+        @NotEmpty
         private String lastname;
+        @Email
+        @NotEmpty
         private String email;
 }

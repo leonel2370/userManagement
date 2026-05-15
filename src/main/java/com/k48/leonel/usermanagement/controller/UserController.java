@@ -5,6 +5,7 @@ import com.k48.leonel.usermanagement.entity.User;
 import com.k48.leonel.usermanagement.exception.ErrorDetails;
 import com.k48.leonel.usermanagement.exception.ResourceNotFoundException;
 import com.k48.leonel.usermanagement.service.UserService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class UserController {
 
     // build create user RestAPI
     @PostMapping("create")
-    public ResponseEntity<UserDto> CreateUSer(@RequestBody UserDto userDto){
+    public ResponseEntity<UserDto> CreateUSer( @Valid @RequestBody UserDto userDto){
         UserDto saved = userService.createUser(userDto);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
@@ -45,7 +46,7 @@ public class UserController {
 
     //Build user Update Rest Api
     @PutMapping("{id}")
-    public ResponseEntity<UserDto> Update(@PathVariable("id") Long userid,
+    public ResponseEntity<UserDto> Update(@Valid @PathVariable("id") Long userid,
                                           @RequestBody UserDto user){
         user.setId(userid);
         UserDto Updateduser = userService.UpdateUser(user);
