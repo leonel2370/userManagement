@@ -18,11 +18,11 @@ import java.io.Serializable;
 @Setter
 public class UserDto{
         private Long id;
-        @NotEmpty
+        @NotEmpty( message = "user fist name should be null or empty")
         private String firstname;
-        @NotEmpty
+        @NotEmpty(message =  "user name should not be null")
         private String lastname;
-        @Email
-        @NotEmpty
+        @Email(message = " email should be a valid format")
+        @NotEmpty(message = " email address should not be null or empty")
         private String email;
 }
