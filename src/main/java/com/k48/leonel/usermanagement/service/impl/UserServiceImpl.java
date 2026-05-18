@@ -1,6 +1,7 @@
 package com.k48.leonel.usermanagement.service.impl;
 
 import com.k48.leonel.usermanagement.dto.UserDto;
+import com.k48.leonel.usermanagement.dto.UserDtoRequest;
 import com.k48.leonel.usermanagement.entity.User;
 import com.k48.leonel.usermanagement.exception.EmailAlreadyExistException;
 import com.k48.leonel.usermanagement.exception.ResourceNotFoundException;
@@ -25,7 +26,7 @@ public class UserServiceImpl implements UserService {
     private ModelMapper modelMapper;
 
     @Override
-    public UserDto createUser(UserDto userDto) {
+    public UserDto createUser(UserDtoRequest userDto) {
         //convert User entity to dto
         //User user = UserMapper.mapToUser(userDto)
 //        User user = modelMapper.map(userDto,User.class);

@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 @OpenAPIDefinition(
         info = @Info(
-                title = " spring Boot Rest Api Documentation",
+                title = " Rest Api User Documentation",
                 description = "Spring Boot Rest Api Documentation",
                 version = "V1.0",
                 contact = @Contact(

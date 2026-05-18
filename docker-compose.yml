@@ -1,0 +1,31 @@
+
+services:
+  # 1. Base de données PostgreSQL locale
+  postgresdb:
+    image: postgres:16-alpine
+    container_name: postgres_todo_local
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leonel
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: todo_management
+    ports:
+      - "5437:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # 2. Votre application Spring Boot locale
+  app:
+    build: .
+    container_name: springboot_todo_local
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgresdb
+    environment:
+      # On recrée l'URL magique que Render utilise, mais pointant sur le conteneur local
+      DATABASE_URL: jdbc:postgresql://postgresdb:5432/todo_management?user=leonel&password=mypassword
+
+volumes:
+  pgdata:
